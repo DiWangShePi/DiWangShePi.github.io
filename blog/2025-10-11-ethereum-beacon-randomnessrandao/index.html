@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en-US">
+
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    
+    <title>Ethereum Beacon Randomness — RANDAO - B&#39;s log</title>
+    <meta property="og:title" content="Ethereum Beacon Randomness — RANDAO - B&#39;s log">
+    
+    <meta name="twitter:card" content="summary">
+    
+      
+      <meta name="description" content="
+
+  
+
+Proof of Stake is a fascinating way to describe the consensus protocol used by blockchains like Ethereum, where staked funds replace hash power as the source of security and block production rights. &amp;hellip;">
+      <meta property="og:description" content="
+
+  
+
+Proof of Stake is a fascinating way to describe the consensus protocol used by blockchains like Ethereum, where staked funds replace hash power as the source of security and block production rights. &amp;hellip;">
+      
+    
+
+    
+    
+    
+
+    
+
+    
+
+    
+    <link rel="stylesheet" href="/css/style.css">
+    
+    <link rel="stylesheet" href="/css/fonts.css">
+    
+    <link rel="stylesheet" href="/css/custom.css">
+    
+    <link rel="stylesheet" href="https://indestructibletype.com/fonts/Jost.css">
+
+<link rel="icon" href="/favicon.png" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+
+  </head>
+
+  
+  
+  
+  <body class="single blog">
+    <div class="crop-h"></div><div class="crop-v"></div><div class="crop-c"></div>
+    <nav class="nav-top small">
+    <div class="logo">
+    
+      <a href="/">
+      
+      DiWangShePi | GuguLululu
+      
+      </a>
+    
+    </div>
+    <div class="menu"><span class="active"><a href="/blog/">Blog</a></span>
+      <span><a href="https://github.com/yihui/hugo-paged">Github</a></span>
+      
+    </div>
+    </nav>
+
+<div class="article-meta">
+<h1 class="title">Ethereum Beacon Randomness — RANDAO</h1>
+
+<h3 class="meta-line">
+  <span>
+
+<span class="author">DiWangShePi</span>
+
+
+
+
+
+
+<span class="date">2025-10-14</span>
+
+
+</span>
+  <span class="term">
+  
+  
+  {<a href="/categories/randomness-manipulation/" class="term-cat">Randomness Manipulation</a>}
+  
+  
+  
+  
+  
+  <a href="/tags/ethereum/" class="term-tag">[Ethereum,</a>
+  
+  <a href="/tags/manipulate-randao/" class="term-tag">Manipulate RANDAO,</a>
+  
+  <a href="/tags/forking-attack/" class="term-tag">Forking Attack]</a>
+  
+  
+  </span>
+</h3>
+</div>
+
+<div class="main">
+
+
+
+
+
+<nav id="TableOfContents">
+      <ul>
+        <li><a href="#randomness">&ldquo;Randomness&rdquo;</a></li>
+        <li><a href="#actual-procedure">Actual Procedure</a></li>
+        <li><a href="#randao-unpredictability">RANDAO Unpredictability</a></li>
+        <li><a href="#early-discussion">Early Discussion</a></li>
+        <li><a href="#extended-with-mdp">Extended with MDP</a></li>
+        <li><a href="#extended-with-forking">Extended with Forking</a></li>
+      </ul>
+</nav>
+
+
+
+
+<p><strong>Proof of Stake</strong> is a fascinating way to describe the consensus protocol used by blockchains like <strong>Ethereum</strong>, where staked funds replace hash power as the source of security and block production rights.</p>
+<p>In <strong>Proof of Work</strong>, miners compete to produce blocks by computing hash functions to find a random number that satisfies certain conditions. To an external observer of the network, the total amount of hash power participating in this computation is impossible to know precisely. Each participant only knows their own computational power, but not that of others. Mathematical probability can give a rough estimate of how much hashing effort the successful miner likely expended to find a new block, but the true amount remains unknown. The random number included in the block thus serves as a kind of fuzzy “proof,” implying how much computational work the miner may have contributed to maintaining the longest chain they observe.</p>
+<p>In <strong>Proof of Stake</strong>, however, the staked funds representing each validator’s weight are completely transparent. Validators must first deposit their funds before they can begin participating in consensus and earning rewards. When a validator casts a vote, other validators do not need to make uncertain guesses about its weight—they can simply check how much stake that validator has locked up.</p>
+<p>So, where is the “Proof” in <strong>Proof of Stake</strong>?</p>
+<p>This blog post isn’t meant to answer that question—the above paragraphs are little more than rambling thoughts. What I want to record and explore here is another crucial property of the Proof of Stake protocol: <strong>randomness</strong>.</p>
+<h3 id="randomness">&ldquo;Randomness&rdquo;</h3>
+<p>Proof of Work 用数学概率为矿工们找到属于自己的合适位置，你投入的算力占比决定了你挖出来的区块有多大的可能性被纳入到主网之中。而 Proof of Stake 中，验证者按照规划好的序列轮流获得出块权。如何决定出块序列成为 Proof of Stake 在摒弃了算力竞争之后必须要解决的问题。</p>
+<p>按照序列轮流出块是一个自然的想法，这似乎也是 BNB Chain 所采用的方式。这样的简单直观为验证者带来的是清晰的规划，所有的验证者都知道自己会在什么时间点负责什么样的任务，他们对于其他的验证者也会有着明确的认知。这会为攻击者提供很多的信息，让他们更易于发动攻击。</p>
+<p>基于这样的想法，Ethereum 采用的方法是随机生成。在以 epoch 为基本周期的规划中，当 epoch 1 开始时，算法会利用 epoch 0 中的信息，为 epoch 2 提供规划。</p>
+<p>这一过程所采用的算法被称为 RANDAO，我们可以将其看作在一个 epoch 中累加随机性的工具。epoch 中每一个被提出的区块会为最终的结果提供一些助力。毕竟这样的随机性也需要共识，哪为什么不顺便将它和其他需要共识的东西塞到一起呢？</p>
+<p><img src="/images/2025-randomness/shuffle.png" alt=""></p>
+<h3 id="actual-procedure">Actual Procedure</h3>
+<p>每一个 Ethereum 区块包含一个 randao_reveal 域，这一位置上的值按照如下步骤获得：</p>
+<ol>
+<li>验证者用自己的私钥在 epoch 编号上签名</li>
+<li>将第一步得到的结果进行哈希</li>
+<li>将第二步得到的结果与上一个区块得到的 RANDAO 值进行按位异或运算</li>
+<li>得到新的 RANDAO 值</li>
+</ol>
+<p><img src="/images/2025-randomness/procedure.png" alt=""></p>
+<p>每一个存在于主链上的区块都会对 RANDAO 进行一次洗牌，对于缺失的 slot，他自然就不会发挥作用。这也意味着每一个 slot 的出块者都可以借用自己的身份让下一个 RANDAO 出现两种情况：1. 自己出块，带来一个新的 RANDAO；2. 自己不出块，让下一个出块者看到和当前一样的值。</p>
+<p>只要一个 epoch 中存在至少一个 slot 的出块者正常出块，那么下一个 epoch 所用到的 RANDAO 值就是与上一个 epoch 不一样的。</p>
+<h3 id="randao-unpredictability">RANDAO Unpredictability</h3>
+<p>由于每一个验证者的私钥是不公布的，哈希是不可逆的，每一个验证者都能为 RANDAO 的最终结果做出贡献，但作为参与者的他们也同样无法提前预测最终的结果。</p>
+<p>噢，好像不完全是这样的：进行“洗牌“的最后一位验证者可以早于其他验证者获知结果，不是吗？</p>
+<p>最后一位验证者知道他洗完的牌就是最终的结果了，因此他相较于其他验证者而言有一个额外的优势：他可以在自己可以获得的两种情况中选择对自己更有利的一方。</p>
+<p>如果倒数第一位验证者和倒数第二位联合起来，他们具有的选择可能性就会变得更多。更进一步，如果位于 epoch 结尾的连续 k 个验证者相互串通，他们就具有 2^k 种选择可能性，他们可以自由的从中选择对自己最有利的结果。</p>
+<h3 id="early-discussion">Early Discussion</h3>
+<p><a href="https://eth2book.info/capella/part2/building_blocks/randomness/#randao-takeover">Upgrading Ethereum | 2.9.3 Randomness</a></p>
+<p><a href="https://ethresear.ch/t/selfish-mixing-and-randao-manipulation/16081">Selfish Mixing and RANDAO Manipulation - Consensus - Ethereum Research</a></p>
+<p>社区很早就认识到了 RANDAO 受影响的可能性，并对此进行了一定程度的分析。我这里给出的两个例子都考虑到了在 epoch 结束的连续 k 个 slot 被攻击者占据所能带来的危害。他们讨论了特定质押量占比的攻击者能借此获得的额外 slot 数量，以及持续占据某个指定位置的 slot 的几率。</p>
+<p>特别的，<a href="eth2book.info">eth2book.info</a> 上对于占据连续的 k 个 slot 的情况偏理论分析，而 <a href="http://ethresear.ch">ethresear.ch</a> 上以 Lido 作为样本给出了一个实际的例子。</p>
+<p>对于获得指定位置的 slot 的分析上，<a href="https://eth2book.info/">eth2book.info</a> 关注能否获取最后一个 slot，而 <a href="http://ethresear.ch">ethresear.ch</a> 则考虑了更广泛的情况。这是因为前者更关注这个攻击的继续实现，后者则考虑了特殊事件对于攻击者的吸引力。</p>
+<p>他们进行的概率计算，图表呈现大体十分相似，在细节上存在区别。</p>
+<h3 id="extended-with-mdp">Extended with MDP</h3>
+<p><a href="https://arxiv.org/abs/2409.19883">[2409.19883] Optimal RANDAO Manipulation in Ethereum</a></p>
+<p>通过将单步的概率计算拓展为周期性的马尔可夫过程，Alpturer 和 Weinberg 计算得到了对 RANDAO 进行篡改的最优策略和相应结果。他们将攻击者在一个 epoch 中掌握的 slot 分为零散的和在尾部连续的，由此进行概率分布的建模并合并到马尔可夫模型中。</p>
+<p><img src="/images/2025-randomness/mdp_result.png" alt=""></p>
+<p>从结果上来看，即便是最优策略，能获得的期望收益也并未显著高于诚实的策略。</p>
+<h3 id="extended-with-forking">Extended with Forking</h3>
+<p>在 <a href="https://eprint.iacr.org/2025/037">Forking the RANDAO: Manipulating Ethereum&rsquo;s Distributed Randomness Beacon</a> 中，
+Nagy 指出，攻击者在并未掌握尾部区块的前提下，可以通过 fork 诚实验证者的区块来选择更有利于自己的 RANDAO 结果。他们将这种情况和对应的策略加入到马尔可夫过程中，进一步降低了攻击的发动条件，他们得到的结果相比于前一篇工作有所提高，但都只在攻击者的质押占比较高时能为攻击者带来值得关注的额外收益。</p>
+<p><img src="/images/2025-randomness/forking_result.png" alt=""></p>
+<p>此外，他们对以太坊上进行的数据分析证明，这一攻击策略尚不存在实际实例。</p>
+<h4 id="case-i-honest---adversary---honest--adversary">Case I: Honest - Adversary - Honest | Adversary</h4>
+<p><img src="/images/2025-randomness/case-I.png" alt=""></p>
+<h4 id="case-ii-honest---adversary---honest---adversary-">Case II: Honest - Adversary - Honest - Adversary |</h4>
+<p><img src="/images/2025-randomness/case-II.png" alt=""></p>
+<p>上面给出了论文提供用以解释这一策略的两种形式，他们的共同点都涉及到了两个攻击者的出块机会和一个诚实验证者的出块机会（假定攻击者的占比大于 0.2，诚实验证者的 proposer boost 为 0.4）。</p>
+<p>由此，我们发现这一策略的加入为原本的 RANDAO mixing 扩展了额外的攻击空间，攻击者可以在更广泛的情形下操纵 RANDAO 以获取对自己有利的结果。但我们需要注意到的一点是：这里的策略并不如前面的 RANDAO mixing 一样具有更大的确定性。后者所有的可能性对于攻击者而言都是能够随意实现的。现在的策略下，虽然有这样多种的可能，但攻击者并不是能够任意的跳动到不同的时间线上。</p>
+
+
+
+<nav class="post-nav fullwidth">
+  <span></span>
+  <span><a href="/blog/2024-12-23-the-evolution-of-balancing-attack-on-ethereum/">The Evolution of Balancing Attack on Ethereum</a> &rarr;</span>
+</nav>
+
+
+
+</div>
+  <footer class="small">
+  <script src="//cdn.jsdelivr.net/npm/@xiee/utils/js/fix-toc.min.js" defer></script>
+<script src="//cdn.jsdelivr.net/npm/@xiee/utils/js/center-img.min.js" defer></script>
+<script src="//cdn.jsdelivr.net/npm/@xiee/utils/js/alt-title.min.js" defer></script>
+<script src="//cdn.jsdelivr.net/npm/@xiee/utils/js/heading-anchor.min.js" defer></script>
+<script src="//cdn.jsdelivr.net/npm/@xiee/utils/js/external-link.min.js" defer></script>
+<script src="//cdn.jsdelivr.net/npm/@xiee/utils/js/ol-id.min.js" defer></script>
+<script src="//cdn.jsdelivr.net/npm/@xiee/utils/js/fullwidth.min.js" defer></script>
+
+  
+  
+  <hr/>
+  
+  <p class="nav-bottom">
+    <span>© <a href="">Garlic Shrimp</a> 2025</span>
+    <span class="menu-bottom">
+<a href="/categories/">Categories</a> <a href="/tags/">Tags</a>
+
+<a href="/blog/index.xml" type="application/rss+xml" title="RSS feed">Subscribe</a>
+
+<a href="#">Back to Top</a>
+
+</span>
+  </p>
+  
+  </footer>
+  </body>
+</html>
+

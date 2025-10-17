@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Tags on B&#39;s log</title>
+    <link>http://localhost:1313/tags/</link>
+    <description>Recent content in Tags on B&#39;s log</description>
+    <generator>Hugo</generator>
+    <language>en-US</language>
+    <lastBuildDate>Tue, 14 Oct 2025 00:00:00 +0000</lastBuildDate>
+    <atom:link href="http://localhost:1313/tags/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Ethereum</title>
+      <link>http://localhost:1313/tags/ethereum/</link>
+      <pubDate>Tue, 14 Oct 2025 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/tags/ethereum/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Forking Attack</title>
+      <link>http://localhost:1313/tags/forking-attack/</link>
+      <pubDate>Tue, 14 Oct 2025 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/tags/forking-attack/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Manipulate RANDAO</title>
+      <link>http://localhost:1313/tags/manipulate-randao/</link>
+      <pubDate>Tue, 14 Oct 2025 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/tags/manipulate-randao/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Balancing Attack</title>
+      <link>http://localhost:1313/tags/balancing-attack/</link>
+      <pubDate>Fri, 14 Feb 2025 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/tags/balancing-attack/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Bouncing Attack</title>
+      <link>http://localhost:1313/tags/bouncing-attack/</link>
+      <pubDate>Fri, 14 Feb 2025 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/tags/bouncing-attack/</guid>
+      <description></description>
+    </item>
+  </channel>
+</rss>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Forking Attack on B&#39;s log</title>
+    <link>http://localhost:1313/tags/forking-attack/</link>
+    <description>Recent content in Forking Attack on B&#39;s log</description>
+    <generator>Hugo</generator>
+    <language>en-US</language>
+    <lastBuildDate>Tue, 14 Oct 2025 00:00:00 +0000</lastBuildDate>
+    <atom:link href="http://localhost:1313/tags/forking-attack/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Ethereum Beacon Randomness — RANDAO</title>
+      <link>http://localhost:1313/blog/2025-10-11-ethereum-beacon-randomnessrandao/</link>
+      <pubDate>Tue, 14 Oct 2025 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/blog/2025-10-11-ethereum-beacon-randomnessrandao/</guid>
+      <description>&lt;p&gt;&lt;strong&gt;Proof of Stake&lt;/strong&gt; is a fascinating way to describe the consensus protocol used by blockchains like &lt;strong&gt;Ethereum&lt;/strong&gt;, where staked funds replace hash power as the source of security and block production rights.&lt;/p&gt;&#xA;&lt;p&gt;In &lt;strong&gt;Proof of Work&lt;/strong&gt;, miners compete to produce blocks by computing hash functions to find a random number that satisfies certain conditions. To an external observer of the network, the total amount of hash power participating in this computation is impossible to know precisely. Each participant only knows their own computational power, but not that of others. Mathematical probability can give a rough estimate of how much hashing effort the successful miner likely expended to find a new block, but the true amount remains unknown. The random number included in the block thus serves as a kind of fuzzy “proof,” implying how much computational work the miner may have contributed to maintaining the longest chain they observe.&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>
